@@ -856,6 +856,7 @@ function hero(photo) {
   const bgTex = new THREE.CanvasTexture(photo); bgTex.colorSpace = THREE.SRGBColorSpace;
   const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: bgTex, depthWrite: false }));
   bg.position.z = -2400; scene.add(bg);
+  bg.visible = false;   // plain black cover (2026-12-17 trial); the fog photo still lights the drops as their reflection
   const drops = [0.0, 3.7, 8.1].map((sd) => { const d = droplet('add'); d.seed.value = sd; const mesh = new THREE.Mesh(GEO, d.material); scene.add(mesh); return mesh; });
   // dark core: a black film drawn before each drop, densest in the middle and clear at the rim, so the inside reads darker
   // while the edge keeps its spectrum (the reflections are added on top)

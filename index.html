@@ -215,6 +215,9 @@ h3 { text-wrap: pretty; }
 .cols.lang .col.us b { font-size: 22px; }
 .cols.lang .col span { font-size: 12px; white-space: nowrap; }
 @media (max-width: 559px) { .lang-ring { grid-template-columns: minmax(0, 1fr); } .lang-ring .ring { max-width: 240px; } .cols.lang { gap: 6px; } .cols.lang .col b { font-size: 12px; } .cols.lang .col.us b { font-size: 16px; } .cols.lang .col span { font-size: 10px; } }
+/* three Critical droplets from the dashboard beside the results heading, near and far */
+.crit-gl { position: absolute; z-index: 0; pointer-events: none; display: block; top: 8px; right: max(24px, calc((100vw - 1200px) / 2)); width: 480px; height: 172px; }
+@media (max-width: 959px) { .crit-gl { top: 0; right: 0; width: 58vw; height: 116px; } }
 .funnel { display: grid; gap: 14px; margin-bottom: 40px; }
 .funnel .step { display: grid; gap: 8px; }
 .funnel .step i { grid-area: 1 / 1; display: block; height: 64px; width: var(--w); background: rgba(255,255,255,.16); }
@@ -465,6 +468,7 @@ h3 { text-wrap: pretty; }
 
   <!-- 03 · results (black). Moment: numbers count up once when the screen arrives -->
   <section class="sec results" id="results" aria-labelledby="t-results">
+    <canvas class="crit-gl" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="head">
         <div><p class="eyebrow">02 · Results</p><h2 class="h2" id="t-results">두 달 동안 모은 위협 글</h2></div>
@@ -899,6 +903,80 @@ function painter(photo) {
   };
 }
 
+// ---------- results: three Critical droplets as on the dashboard (dark glass bead, five spikes, red rim), still ----------
+function criticals(photo) {
+  const sec = document.getElementById('results');
+  const canvas = sec.querySelector('.crit-gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  scene.environment = environment(renderer, photo);
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 10, 20000);
+  const TINT = new THREE.Color('#ff3b4e');                 // dashboard DROP_TINT.Critical
+  const BODY = new THREE.Vector3(0.012, 0.039, 0.141);     // dashboard uDropBody (#030a24)
+  const drop = (seed) => {
+    const m = new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05,
+      iridescence: 0.6, iridescenceIOR: 1.33, envMapIntensity: 1.2, specularIntensity: 1 });
+    const spikes = [];   // five spikes frozen mid-stab, spread round the rim and leaning toward the viewer
+    for (let k = 0; k < 5; k++) {
+      const th = seed * 1.7 + k * Math.PI * 2 / 5 + 0.3 * Math.sin(seed * 3 + k * 2.1);
+      const z = 0.25 + 0.2 * Math.sin(seed * 2.3 + k), rr = Math.sqrt(1 - z * z);
+      const len = 0.75 * (0.5 + 0.5 * Math.abs(Math.sin(seed * 5.1 + k * 1.9)));
+      spikes.push(new THREE.Vector4(rr * Math.cos(th), rr * Math.sin(th), z, len));
+    }
+    m.customProgramCacheKey = () => 'crit-' + seed;
+    m.onBeforeCompile = (shader) => {
+      shader.uniforms.uSpk = { value: spikes }; shader.uniforms.uTint = { value: TINT }; shader.uniforms.uBody = { value: BODY };
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>
+          uniform vec4 uSpk[5];
+          vec4 spikeField(vec3 n) { vec4 r = vec4(0.0);
+            for (int k = 0; k < 5; k++) { vec3 d = normalize(uSpk[k].xyz); float c = max(dot(n, d), 0.0);
+              r.w += uSpk[k].w * pow(c, 48.0); r.xyz += uSpk[k].w * 48.0 * pow(c, 47.0) * (d - dot(n, d) * n); }
+            return r; }`)
+        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+          vec3 spn = normalize(position); vec4 spf = spikeField(spn);
+          objectNormal = normalize(spn - spf.xyz / (1.0 + spf.w));`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+          transformed = spn * (1.0 + spf.w);`);
+      shader.fragmentShader = shader.fragmentShader
+        .replace('void main() {', 'uniform vec3 uTint; uniform vec3 uBody;\nvoid main() {')
+        .replace('#include <dithering_fragment>', `#include <dithering_fragment>
+          vec3 rn = normalize(normal);
+          float rf = pow(1.0 - clamp(abs(dot(rn, normalize(vViewPosition))), 0.0, 1.0), 2.4);
+          float rh = atan(rn.y, rn.x) / 6.2831853;
+          vec3 rc = 0.5 + 0.5 * cos(6.2831853 * (rh + vec3(0.0, 0.33, 0.67)));
+          float rl = 0.45 + 0.55 * max(dot(normalize(rn.xy + 1e-4), normalize(vec2(-0.6, 0.7))), 0.0);
+          float up = clamp(rn.y * 0.5 + 0.5, 0.0, 1.0);
+          gl_FragColor.rgb += rc * rf * rl * 0.5;
+          gl_FragColor.rgb += uBody * (0.8 + 0.2 * (1.0 - rf));
+          gl_FragColor.rgb += uTint * (0.9 * rf + 0.35 * pow(up, 3.0) + 0.05);`);
+    };
+    return new THREE.Mesh(new THREE.SphereGeometry(1, 96, 72), m);
+  };
+  const drops = [2.1, 5.3, 8.7].map((sd) => { const d = drop(sd); scene.add(d); return d; });
+  const place = lights(scene);
+  function draw() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const D = (h / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    camera.position.set(0, 0, D); camera.updateProjectionMatrix();
+    // near (big, low right), middle (upper left), far (small, top right, pushed back so perspective shrinks it)
+    const u = Math.min(w, h * 1.7);
+    const spots = [[0.20, -0.02, 0.15, 0], [-0.10, 0.06, 0.095, -0.25], [-0.30, 0.16, 0.055, -0.5]];
+    spots.forEach(([x, y, r, z], i) => { drops[i].position.set(x * w, y * h, z * D); drops[i].scale.setScalar(r * u); drops[i].rotation.set(0.4 * i, 0.9 * i, 0.2); });
+    place(drops[0].position.x, drops[0].position.y, 0.17 * u);
+    renderer.render(scene, camera);
+  }
+  draw();
+  return draw;
+}
+
 if (webgl()) {
   const img = new Image();
   img.onload = () => {
@@ -906,9 +984,10 @@ if (webgl()) {
     const drawHero = hero(photo);
     const paint = painter(photo);
     paint();
+    const drawCrit = criticals(photo);
     document.documentElement.classList.add('drops');
     let w = innerWidth, t;
-    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { drawHero(); if (innerWidth !== w) { w = innerWidth; paint(); } }, 150); });
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { drawHero(); drawCrit(); if (innerWidth !== w) { w = innerWidth; paint(); } }, 150); });
   };
   img.src = FOG;
 }

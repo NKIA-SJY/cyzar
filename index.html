@@ -682,6 +682,17 @@ h3 { text-wrap: pretty; }
 </footer>
 
 <script>
+/* Always open on the cover: phone browsers restore the last scroll position (reload, reopened tab, QR re-scan), which
+   dropped visitors on page 1. A link with a #section still jumps there. */
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var top = function () { if (!location.hash) window.scrollTo(0, 0); };
+  top();
+  window.addEventListener('pageshow', top);
+  window.addEventListener('load', top);
+})();
+</script>
+<script>
 /* Moment: the result numbers count up once when their screen arrives. Without motion they stay as written. */
 (function () {
   var els = [].slice.call(document.querySelectorAll('[data-count]'));

@@ -171,6 +171,14 @@ h3 { text-wrap: pretty; }
 .bub span { font-size: 12px; color: var(--muted); display: grid; gap: 2px; }
 .bub small { font-size: 11px; color: var(--subtle); }
 .vs-o { margin-top: 0; }
+.o-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: end; }
+.cols.o { grid-template-columns: 1fr 1fr; height: 300px; margin-bottom: 36px; }
+.o-big { display: grid; gap: 10px; padding-bottom: 36px; }
+.o-big strong { font-size: clamp(56px, 14vw, 96px); font-weight: 200; letter-spacing: -0.055em; line-height: .9; background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.o-big span { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.o-wrap + .fine { margin-top: 12px; }
+@media (max-width: 559px) { .o-wrap { grid-template-columns: minmax(0, 1fr); } .o-big { padding-bottom: 0; margin-top: 8px; } }
+
 .o-cap { color: var(--fg); font-weight: 600; font-size: 14px; margin-bottom: 28px; }
 .pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-bottom: 1px solid var(--line-strong); padding-top: 8px; }
 .pair { display: grid; gap: 10px; justify-items: center; padding-bottom: 12px; }
@@ -614,14 +622,15 @@ h3 { text-wrap: pretty; }
         <p class="cap o-cap">오픈소스 CTI와 같은 조건 비교 · O사를 기본 설치해 직접 실행(2026.12.17)</p>
         <div class="vs">
           <div class="chart">
-            <p class="cap">설치 후 바로 쓸 수 있는 해운 위협 데이터</p>
-            <div class="pairs num" role="img" aria-label="CYZAR와 O사 비교. 수집한 위협 게시글 CYZAR 29,101건, O사 0건. 선박 IMO CYZAR 98,262개, O사 0개. 항만 CYZAR 17,090곳, O사 0곳.">
-              <div class="pair"><div class="pcols"><div class="col us" style="--f:1"><b>29,101</b><i></i></div><div class="col" style="--f:0"><b>0</b><i></i></div></div><span class="ptitle">위협 게시글</span></div>
-              <div class="pair"><div class="pcols"><div class="col us" style="--f:1"><b>98,262</b><i></i></div><div class="col" style="--f:0"><b>0</b><i></i></div></div><span class="ptitle">선박 IMO</span></div>
-              <div class="pair"><div class="pcols"><div class="col us" style="--f:1"><b>17,090</b><i></i></div><div class="col" style="--f:0"><b>0</b><i></i></div></div><span class="ptitle">항만</span></div>
+            <p class="cap">해운이 언급된 위협 데이터 · 설치 후 바로 쓸 수 있는 양</p>
+            <div class="o-wrap">
+              <div class="cols o num" role="img" aria-label="해운이 언급된 위협 데이터: CYZAR 867건, O사 4건. 약 217배">
+                <div class="col us" style="--f:1"><b>867</b><i></i><span translate="no">CYZAR</span></div>
+                <div class="col" style="--f:0.238"><b>4</b><i></i><span>O사</span></div>
+              </div>
+              <p class="o-big num"><strong>217배</strong><span>O사는 기본 데이터 2,592개 중 4건(공격그룹 · 멀웨어 · 산업 분류)에서만 해운이 나옵니다. CYZAR는 두 달 동안 해운 관련 A·B 등급 글 867건을 모았습니다.</span></p>
             </div>
-            <p class="legend-o"><i class="sw us"></i><span translate="no">CYZAR</span><i class="sw"></i>O사</p>
-            <p class="fine">O사 기본 설치 시 공격 기법 · 멀웨어 등 2,592개가 들어오지만, 다크웹 · 텔레그램 글과 선박 · 항만 개념은 없습니다.</p>
+            <p class="fine">막대 높이는 로그 눈금입니다. O사는 기본 커넥터(MITRE ATT&amp;CK · OpenCTI 데이터셋)만 붙여 "maritime"으로 검색한 결과입니다.</p>
           </div>
           <div class="chart">
             <p class="cap">해운 분석 요소 6가지 중 기본 제공</p>

@@ -141,13 +141,13 @@ ol, ul { padding: 0; list-style: none; }
 .rows .tag.ice { background: var(--ice); }
 .rows .tag.line { background: none; border: 1px solid var(--line-strong); color: var(--fg); }
 
-/* ---- pages 04-05: one body of water rises out of the top of 05 and wraps 04 (WebGL, drawn once) ---- */
+/* ---- pages 03-05: one body of water rises out of the top of 05 and wraps 03-04 (WebGL, drawn once) ---- */
 .waterzone { position: relative; isolation: isolate; display: grid; }
 .waterzone > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: none; }
 .waterzone > .page { z-index: 1; border-radius: 0; }
 .waterzone.gl > canvas { display: block; }
 .waterzone.gl > .page { background: transparent; }
-.waterzone > #results { padding-top: 64px; }
+.waterzone > #problem { padding-top: 64px; }
 @media (min-width: 601px) { .waterzone { border-radius: 6px; overflow: hidden; } }
 .split-head { display: grid; grid-template-columns: minmax(0,1fr) 128px; gap: 16px; align-items: end; }
 .danger { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; position: relative; }
@@ -272,6 +272,9 @@ ol, ul { padding: 0; list-style: none; }
     <div class="foot"><span>Index</span><span class="pill">P.02</span></div>
   </nav>
 
+  <div class="waterzone" id="waterzone">
+    <canvas id="water-canvas" aria-hidden="true"></canvas>
+
     <section class="page light" id="problem" aria-labelledby="t-problem">
       <div class="labels"><span>01 · Problem</span><span>Why CYZAR</span></div>
       <div class="split-head">
@@ -287,9 +290,6 @@ ol, ul { padding: 0; list-style: none; }
       </ol>
       <div class="foot"><span>Problem</span><span class="pill">P.03</span></div>
     </section>
-
-  <div class="waterzone" id="waterzone">
-    <canvas id="water-canvas" aria-hidden="true"></canvas>
 
     <section class="page light" id="results" aria-labelledby="t-results">
       <div class="labels"><span>02 · Results</span><span class="num">2026.10.16 – 12.16</span></div>
@@ -608,6 +608,7 @@ function buildScene(renderer, tex, w, h, kind) {
   const tw = tex.image.width / tex.image.height;
   const sw = Math.max(vh * (w / h), vh * tw) * 1.08;
   bg.scale.set(sw, sw / tw, 1);
+  bg.visible = kind !== 'cover';   // cover: plain black ground; the photo only lights the droplet (environment below)
   scene.add(bg);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const env = tex.clone(); env.mapping = THREE.EquirectangularReflectionMapping; env.needsUpdate = true;
@@ -645,6 +646,7 @@ async function start() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x050608, 1);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const coverTex = backdrop(img, 'cover'), dangerTex = backdrop(img, 'danger');
 
@@ -671,8 +673,8 @@ async function start() {
 start();
 </script>
 <script>
-/* Pages 04-05: one huge drop of water rising out of the top of the black page 05 (deepest on the left) and wrapping
-   the white page 04; its sides are past the screen and its top arc closes at the top of page 04. Rippled surface
+/* Pages 03-05: one huge drop of water rising out of the top of the black page 05 (deepest on the left) and wrapping
+   the white pages 03-04; its sides are past the screen and its top arc closes at the top of page 03. Rippled surface
    (height field) lit like a photographed water surface, a meniscus at the edge with a faint spectral fringe,
    one dark corner (top right).
    Drawn once with WebGL; the pages' own backgrounds come back if WebGL is missing. */
@@ -765,7 +767,7 @@ start();
     lastW = w; lastH = h;
     var scale = Math.min(window.devicePixelRatio || 1, 2, maxDim / h);
     canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
-    var split = results.offsetHeight;
+    var split = results.offsetTop + results.offsetHeight;   // where white page 04 meets black page 05
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U.uRes, w, h); gl.uniform1f(U.uScale, scale); gl.uniform1f(U.uSplit, split);
     gl.uniform1f(U.uY0, 14); gl.uniform1f(U.uY1, 96); gl.uniform1f(U.uB0, split + 430); gl.uniform1f(U.uB1, split + 70);

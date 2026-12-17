@@ -861,7 +861,7 @@ function hero(photo) {
   // while the edge keeps its spectrum (the reflections are added on top)
   const core = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
     vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'varying vec3 vN; void main(){ float nv = clamp(vN.z, 0.0, 1.0); gl_FragColor = vec4(0.0, 0.0, 0.0, 0.82 * pow(nv, 0.9)); }' });
+    fragmentShader: 'varying vec3 vN; void main(){ float nv = clamp(vN.z, 0.0, 1.0); gl_FragColor = vec4(0.0, 0.0, 0.0, 0.98 * smoothstep(0.04, 0.45, nv)); }' });
   drops.forEach((d) => { d.renderOrder = 1; const c = new THREE.Mesh(GEO, core); c.renderOrder = 0; d.userData.core = c; scene.add(c); });
   const place = lights(scene);
   function draw() {

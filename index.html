@@ -158,7 +158,20 @@ h3 { text-wrap: pretty; }
 .legend div { display: flex; justify-content: space-between; padding-block: 10px; border-bottom: 1px solid var(--line); }
 .legend em { font-style: normal; display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
 .legend em::before { content: ""; width: 8px; height: 8px; background: var(--c); }
-.vs { margin-top: 72px; display: grid; gap: 48px; }
+.funnel { display: grid; gap: 14px; margin-bottom: 24px; }
+.funnel .step { display: grid; gap: 8px; }
+.funnel .step i { grid-area: 1 / 1; display: block; height: 64px; width: var(--w); background: rgba(255,255,255,.16); }
+.funnel .step.us i { background: var(--spectrum); }
+.funnel .step b { grid-area: 1 / 1; align-self: center; padding-left: 16px; font-size: 36px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; color: var(--fg); }
+.funnel .step.us b { color: #000; font-weight: 600; }
+@media (max-width: 559px) { .funnel .step i { height: 52px; } .funnel .step b { font-size: 30px; padding-left: 12px; } }
+.funnel .step span { font-size: 14px; color: var(--muted); }
+.funnel .ratio { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; border-top: 1px solid var(--line-strong); padding-top: 20px; }
+.funnel .ratio strong { font-size: clamp(56px, 15vw, 104px); font-weight: 200; letter-spacing: -0.055em; line-height: .9; background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.funnel .ratio span { font-size: 16px; color: var(--muted); }
+.funnel .ratio b { color: var(--fg); font-weight: 600; }
+.funnel-note { margin: 0 0 72px; }
+.vs { display: grid; gap: 64px; }
 @media (min-width: 960px) { .vs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; } }
 .cap { font-size: 13px; color: var(--subtle); margin-bottom: 12px; letter-spacing: -0.005em; }
 .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; align-items: end; height: 300px; border-bottom: 1px solid var(--line-strong); padding-top: 8px; }
@@ -417,25 +430,6 @@ h3 { text-wrap: pretty; }
           </div>
         </div>
       </div>
-      <div class="vs">
-        <div class="chart">
-          <p class="cap">같은 기간으로 맞춘 소스 확보 속도 · 1개월당 수집 소스 수</p>
-          <div class="cols num" role="img" aria-label="1개월당 확보한 수집 소스: CYZAR 2,154개, C사 약 156개, S사 약 56개">
-            <div class="col us" style="--f:1"><b>2,154</b><i></i><span translate="no">CYZAR</span></div>
-            <div class="col" style="--f:.0724"><b>≈156</b><i></i><span>C사</span></div>
-            <div class="col" style="--f:.026"><b>≈56</b><i></i><span>S사</span></div>
-          </div>
-          <p class="fine">공개된 누적 소스 수 ÷ 서비스 운영 개월 수. CYZAR는 두 달 동안 4,308개(텔레그램 채널 포함)</p>
-        </div>
-        <div class="chart">
-          <p class="cap">해운 특화 기능 · 6개 중 공개 자료로 확인된 수</p>
-          <div class="rings" role="img" aria-label="해운 특화 기능 6개 중 확인된 수: CYZAR 6개, C사 1개, S사 1개, R사 1개">
-            <figure class="ring us"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">6<small>/6</small></b><span><span translate="no">CYZAR</span></span></figcaption></figure>
-            <div class="minor-rings"><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>C사</span></figcaption></figure><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>S사</span></figcaption></figure><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>R사</span></figcaption></figure></div>
-          </div>
-          <p class="fine">선박 IMO 단위 감시 · 해운 관련도 등급 · 해양 장비 공급망 연결 · 해양 장비 CVE 한국어 정리 · 한국어 번역·요약 · 해운 위협 보고서. 경쟁사는 해운 위협 보고서만 확인됨</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -518,11 +512,47 @@ h3 { text-wrap: pretty; }
     </div>
   </section>
 
+  <!-- 07 · comparison (black): what the AI saves the analyst (funnel), then public figures of other CTI platforms, names reduced to an initial -->
+  <section class="sec compare dark-after" id="compare" aria-labelledby="t-compare">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow">07 · Comparison</p><h2 class="h2" id="t-compare">2만 9천 건을 읽지 않아도 됩니다</h2></div>
+        <p class="lede">AI가 해운과 관계없는 글을 걸러 내고 위험도를 매겨, 보안팀은 먼저 볼 82건부터 읽습니다. 아래는 글로벌 CTI 세 곳의 공개 자료와의 비교입니다.</p>
+      </div>
+      <div class="funnel num" role="img" aria-label="수집한 글 29,101건 중 해운 관련 A·B 등급 867건, 사람이 먼저 볼 High 이상 82건. 읽을 양이 355분의 1로 줄어듭니다.">
+        <div class="step" style="--w:100%"><i></i><b>29,101</b><span>두 달 동안 수집한 글</span></div>
+        <div class="step" style="--w:65.8%"><i></i><b>867</b><span>AI가 고른 해운 관련 A·B 등급</span></div>
+        <div class="step us" style="--w:42.9%"><i></i><b>82</b><span>사람이 먼저 볼 위험도 High 이상</span></div>
+        <p class="ratio"><strong>1/355</strong><span>읽어야 할 글. 한 건에 1분씩이면 <b>485시간 → 1.4시간</b></span></p>
+      </div>
+      <p class="fine funnel-note">막대 길이는 로그 눈금입니다.</p>
+      <div class="vs">
+        <div class="chart">
+          <p class="cap">같은 기간으로 맞춘 소스 확보 속도 · 1개월당 수집 소스 수</p>
+          <div class="cols num" role="img" aria-label="1개월당 확보한 수집 소스: CYZAR 2,154개, C사 약 156개, S사 약 56개">
+            <div class="col us" style="--f:1"><b>2,154</b><i></i><span translate="no">CYZAR</span></div>
+            <div class="col" style="--f:.0724"><b>≈156</b><i></i><span>C사</span></div>
+            <div class="col" style="--f:.026"><b>≈56</b><i></i><span>S사</span></div>
+          </div>
+          <p class="fine">공개된 누적 소스 수 ÷ 서비스 운영 개월 수. CYZAR는 두 달 동안 4,308개(텔레그램 채널 포함)</p>
+        </div>
+        <div class="chart">
+          <p class="cap">해운 특화 기능 · 6개 중 공개 자료로 확인된 수</p>
+          <div class="rings" role="img" aria-label="해운 특화 기능 6개 중 확인된 수: CYZAR 6개, C사 1개, S사 1개, R사 1개">
+            <figure class="ring us"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">6<small>/6</small></b><span><span translate="no">CYZAR</span></span></figcaption></figure>
+            <div class="minor-rings"><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>C사</span></figcaption></figure><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>S사</span></figcaption></figure><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>R사</span></figcaption></figure></div>
+          </div>
+          <p class="fine">선박 IMO 단위 감시 · 해운 관련도 등급 · 해양 장비 공급망 연결 · 해양 장비 CVE 한국어 정리 · 한국어 번역·요약 · 해운 위협 보고서. 경쟁사는 해운 위협 보고서만 확인됨</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 08 · value (black) -->
   <section class="sec value" id="value" aria-labelledby="t-value">
     <div class="wrap">
       <div class="head">
-        <div><p class="eyebrow">07 · Value</p><h2 class="h2" id="t-value"><span translate="no">CYZAR</span>만 하는 네 가지</h2></div>
+        <div><p class="eyebrow">08 · Value</p><h2 class="h2" id="t-value"><span translate="no">CYZAR</span>만 하는 네 가지</h2></div>
         <p class="lede">회사 단위가 아니라 배와 장비 단위로 봅니다. 원문은 밖으로 보내지 않습니다.</p>
       </div>
       <ol class="vals">

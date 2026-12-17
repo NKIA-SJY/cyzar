@@ -116,10 +116,10 @@ h3 { text-wrap: pretty; }
 .topline b { font-weight: 600; color: var(--ink); }
 .wordmark { font-size: clamp(88px, 26vw, 232px); font-weight: 800; letter-spacing: -0.065em; line-height: .8; margin: 28px 0 0 -0.04em; }
 .hero-copy { display: grid; gap: 22px; align-self: end; max-width: 620px; }
-/* phone: the wordmark centred on the upper third line */
+/* phone: the wordmark on the upper third line, left-aligned with the text */
 @media (max-width: 959px) {
   .hero .wrap { position: static; }   /* so the wordmark measures from the whole cover */
-  .hero .wordmark { position: absolute; z-index: 1; left: 0; right: 0; top: 33.333%; margin: -0.4em 0 0; text-align: center; white-space: nowrap; }
+  .hero .wordmark { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); top: 33.333%; margin: -0.4em 0 0 -0.04em; text-align: left; white-space: nowrap; }
 }
 .hero h1 { font-size: clamp(32px, 8.6vw, 60px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.16; }
 .hero-copy p { font-size: 16px; color: var(--ink-muted); max-width: 30em; }

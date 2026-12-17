@@ -158,17 +158,21 @@ h3 { text-wrap: pretty; }
 .legend div { display: flex; justify-content: space-between; padding-block: 10px; border-bottom: 1px solid var(--line); }
 .legend em { font-style: normal; display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
 .legend em::before { content: ""; width: 8px; height: 8px; background: var(--c); }
-.vs { margin-top: 72px; }
+.vs { margin-top: 72px; display: grid; gap: 48px; }
+@media (min-width: 960px) { .vs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; } }
 .cap { font-size: 13px; color: var(--subtle); margin-bottom: 12px; letter-spacing: -0.005em; }
-.vs table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.vs th, .vs td { text-align: left; font-weight: 400; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.vs thead th { font-size: 12px; color: var(--subtle); border-bottom: 1px solid var(--line-strong); padding-block: 0 10px; }
-.vs tbody th { color: var(--muted); width: 22%; }
-.vs td { color: var(--muted); width: 34%; }
-.vs .us { color: var(--fg); }
-.vs .us b { font-weight: 700; background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.vs thead .us { color: var(--fg); font-weight: 700; }
-@media (max-width: 559px) { .vs th, .vs td { padding-right: 8px; font-size: 13px; } .vs tbody th { width: 24%; } .vs td { width: 30%; } .vs td.us { width: 46%; } }
+.bars { border-top: 1px solid var(--line-strong); }
+.bars li { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; gap: 14px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.bars .track { height: 10px; background: var(--line); position: relative; }
+.bars .track i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: rgba(255,255,255,.45); min-width: 3px; }
+.bars .track.seg { background: repeating-linear-gradient(90deg, var(--line) 0 calc(16.667% - 3px), transparent calc(16.667% - 3px) 16.667%); }
+.bars .track.seg i { background: repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 calc(100% / var(--n, 1) - 3px), transparent 0 calc(100% / var(--n, 1))); }
+.bars b { font-weight: 300; font-size: 18px; letter-spacing: -0.03em; text-align: right; color: var(--muted); }
+.bars .us { color: var(--fg); }
+.bars .us .who { font-weight: 700; }
+.bars .us .track i { background: var(--spectrum); }
+.bars .us b { font-weight: 600; color: var(--fg); }
+.fine { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--subtle); }
 .trio { margin-top: 56px; display: grid; border-top: 1px solid var(--line-strong); }
 .trio > div { padding-block: 22px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: baseline; }
 .trio .v { font-size: 40px; font-weight: 300; letter-spacing: -0.045em; line-height: 1; }
@@ -398,18 +402,25 @@ h3 { text-wrap: pretty; }
         </div>
       </div>
       <div class="vs">
-        <p class="cap">일반 CTI와 비교</p>
-        <table>
-          <thead><tr><th scope="col">기준</th><th scope="col">일반 CTI</th><th scope="col" class="us" translate="no">CYZAR</th></tr></thead>
-          <tbody class="num">
-            <tr><th scope="row">감시 단위</th><td>회사명 · 도메인</td><td class="us">선박 IMO까지 <b>96,667척</b> 목록</td></tr>
-            <tr><th scope="row">해운 관련도</th><td>범용 위협 분류</td><td class="us">A~D 등급, A·B <b>867건</b></td></tr>
-            <tr><th scope="row">공급망</th><td>개별 위협 단위</td><td class="us">조선소→제조사 <b>5단계</b> 연결</td></tr>
-            <tr><th scope="row">한국어</th><td>영문 원문 중심</td><td class="us">번역·요약 <b>99.7%</b></td></tr>
-            <tr><th scope="row">원문 처리</th><td>외부 클라우드 분석이 많음</td><td class="us">로컬 LLM, <b>외부 전송 없음</b></td></tr>
-            <tr><th scope="row">해양 장비 CVE</th><td>범용 CVE 목록</td><td class="us">한국어 정리 <b>105건</b></td></tr>
-          </tbody>
-        </table>
+        <div class="chart">
+          <p class="cap">같은 기간으로 맞춘 소스 확보 속도 · 1개월당 수집 소스 수</p>
+          <ul class="bars num" role="img" aria-label="1개월당 확보한 수집 소스: CYZAR 2,154개, C사 약 156개, S사 약 56개">
+            <li class="us"><span class="who" translate="no">CYZAR</span><span class="track"><i style="--w:100%"></i></span><b>2,154</b></li>
+            <li><span class="who">C사</span><span class="track"><i style="--w:7.2%"></i></span><b>≈156</b></li>
+            <li><span class="who">S사</span><span class="track"><i style="--w:2.6%"></i></span><b>≈56</b></li>
+          </ul>
+          <p class="fine">공개된 누적 소스 수 ÷ 서비스 운영 개월 수. CYZAR는 두 달 동안 4,308개(텔레그램 채널 포함)</p>
+        </div>
+        <div class="chart">
+          <p class="cap">해운 특화 기능 · 6개 중 공개 자료로 확인된 수</p>
+          <ul class="bars num" role="img" aria-label="해운 특화 기능 6개 중 확인된 수: CYZAR 6개, C사 1개, S사 1개, R사 1개">
+            <li class="us"><span class="who" translate="no">CYZAR</span><span class="track seg"><i style="--w:100%;--n:6"></i></span><b>6 / 6</b></li>
+            <li><span class="who">C사</span><span class="track seg"><i style="--w:16.67%;--n:1"></i></span><b>1 / 6</b></li>
+            <li><span class="who">S사</span><span class="track seg"><i style="--w:16.67%;--n:1"></i></span><b>1 / 6</b></li>
+            <li><span class="who">R사</span><span class="track seg"><i style="--w:16.67%;--n:1"></i></span><b>1 / 6</b></li>
+          </ul>
+          <p class="fine">선박 IMO 단위 감시 · 해운 관련도 등급 · 해양 장비 공급망 연결 · 해양 장비 CVE 한국어 정리 · 한국어 번역·요약 · 해운 위협 보고서. 경쟁사는 해운 위협 보고서만 확인됨</p>
+        </div>
       </div>
     </div>
   </section>
@@ -522,7 +533,7 @@ h3 { text-wrap: pretty; }
   <div class="wrap">
     <p class="wordmark" translate="no">CYZAR</p>
     <p class="slogan">바다를 노리는 위협,<br>다크웹에서 먼저 봅니다.</p>
-    <p class="note"><span>수치는 2026년 12월 16일 팀 DB 기준이고, 일반 CTI 비교는 범용 플랫폼의 일반적인 범위를 기준으로 한 팀의 정리입니다. 선박·조선소 정보는 위키데이터, CVE는 NVD, 장비 정보는 maritimeinfosec·Blue Initiative와 팀 조사를 바탕으로 했습니다. 게시글 상세·관제실 화면의 회사·도메인·IMO·글 내용은 예시 데이터이고, 다크웹 원본 글은 예시로 만든 화면입니다.</span><b><span translate="no">Team CYZAR</span><i class="logo" aria-hidden="true"></i></b></p>
+    <p class="note"><span>수치는 2026년 12월 16일 팀 DB 기준이고, 경쟁 CTI 비교는 각사 공개 자료(2026년 12월 확인) 기준이며, 소스 확보 속도는 공개 누적 수를 운영 기간으로 나눈 추정치입니다. 선박·조선소 정보는 위키데이터, CVE는 NVD, 장비 정보는 maritimeinfosec·Blue Initiative와 팀 조사를 바탕으로 했습니다. 게시글 상세·관제실 화면의 회사·도메인·IMO·글 내용은 예시 데이터이고, 다크웹 원본 글은 예시로 만든 화면입니다.</span><b><span translate="no">Team CYZAR</span><i class="logo" aria-hidden="true"></i></b></p>
   </div>
 </footer>
 

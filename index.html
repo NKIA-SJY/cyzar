@@ -171,6 +171,16 @@ h3 { text-wrap: pretty; }
 .bub span { font-size: 12px; color: var(--muted); display: grid; gap: 2px; }
 .bub small { font-size: 11px; color: var(--subtle); }
 .vs-o { margin-top: 0; }
+.cap-below { margin: 16px 0 6px; }
+.checks { margin-top: 28px; border-top: 1px solid var(--line-strong); }
+.checks li { display: grid; grid-template-columns: minmax(0, 1fr) 72px 72px; align-items: center; padding-block: 12px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg); }
+.checks li b { text-align: center; font-weight: 600; }
+.checks .hd { font-size: 12px; color: var(--subtle); padding-block: 0 10px; border-bottom-color: var(--line-strong); }
+.checks .hd b { font-weight: 600; color: var(--muted); }
+.checks .y { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 16px; }
+.checks .n { color: var(--subtle); font-weight: 400; }
+.checks .p { color: var(--muted); font-size: 12px; font-weight: 500; }
+
 .o-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: end; }
 .cols.o { grid-template-columns: 1fr 1fr; height: 300px; margin-bottom: 36px; }
 .o-big { display: grid; gap: 10px; padding-bottom: 36px; }
@@ -205,7 +215,7 @@ h3 { text-wrap: pretty; }
 .cols.lang .col.us b { font-size: 22px; }
 .cols.lang .col span { font-size: 12px; white-space: nowrap; }
 @media (max-width: 559px) { .lang-ring { grid-template-columns: minmax(0, 1fr); } .lang-ring .ring { max-width: 240px; } .cols.lang { gap: 6px; } .cols.lang .col b { font-size: 12px; } .cols.lang .col.us b { font-size: 16px; } .cols.lang .col span { font-size: 10px; } }
-.funnel { display: grid; gap: 14px; margin-bottom: 24px; }
+.funnel { display: grid; gap: 14px; margin-bottom: 96px; }
 .funnel .step { display: grid; gap: 8px; }
 .funnel .step i { grid-area: 1 / 1; display: block; height: 64px; width: var(--w); background: rgba(255,255,255,.16); }
 .funnel .step.us i { background: var(--spectrum); }
@@ -604,12 +614,10 @@ h3 { text-wrap: pretty; }
         <div class="step us" style="--w:42.9%"><i></i><b>82</b><span>사람이 먼저 볼 위험도 High 이상</span></div>
         <p class="ratio"><strong>1/355</strong><span>읽어야 할 글. 한 건에 1분씩이면 <b>485시간 → 1.4시간</b></span></p>
       </div>
-      <p class="fine funnel-note">막대 길이는 로그 눈금입니다.</p>
       <div class="vs-o">
         <p class="cap o-cap">오픈소스 CTI와 같은 조건 비교 · O사를 기본 설치해 직접 실행(2026.12.17)</p>
         <div class="vs">
           <div class="chart">
-            <p class="cap">해운이 언급된 위협 데이터 · 설치 후 바로 쓸 수 있는 양</p>
             <div class="o-wrap">
               <div class="cols o num" role="img" aria-label="해운이 언급된 위협 데이터: CYZAR 867건, O사 4건. 약 217배">
                 <div class="col us" style="--f:1"><b>867</b><i></i><span translate="no">CYZAR</span></div>
@@ -617,6 +625,7 @@ h3 { text-wrap: pretty; }
               </div>
               <p class="o-big num"><strong>217배</strong><span>O사는 기본 데이터 2,592개 중 4건(공격그룹 · 멀웨어 · 산업 분류)에서만 해운이 나옵니다. CYZAR는 두 달 동안 해운 관련 A·B 등급 글 867건을 모았습니다.</span></p>
             </div>
+            <p class="cap cap-below">해운이 언급된 위협 데이터 · 설치 후 바로 쓸 수 있는 양</p>
             <p class="fine">막대 높이는 로그 눈금입니다. O사는 기본 커넥터(MITRE ATT&amp;CK · OpenCTI 데이터셋)만 붙여 "maritime"으로 검색한 결과입니다.</p>
           </div>
           <div class="chart">
@@ -625,7 +634,11 @@ h3 { text-wrap: pretty; }
               <figure class="ring us"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">6<small>/6</small></b><span><span translate="no">CYZAR</span></span></figcaption></figure>
               <div class="minor-rings"><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>O사</span></figcaption></figure></div>
             </div>
-            <p class="fine">유출 시장 원문 수집 · 해운 관련도 판정 · 선박 IMO 대조 · 항만 · 장비 공급망 · 위협 내용 한국어 요약. O사는 산업 분류의 해운(Maritime transport) 항목만 있습니다. O사도 메뉴 화면은 한국어를 지원합니다.</p>
+            <ul class="checks" aria-label="해운 분석 요소별 제공 여부">
+              <li class="hd"><span>해운 분석 요소</span><b translate="no">CYZAR</b><b>O사</b></li>
+              <li><span>유출 시장 원문 수집</span><b class="y">●</b><b class="n">—</b></li><li><span>해운 분류 · 관련도 판정</span><b class="y">●</b><b class="p">분류만</b></li><li><span>선박 IMO 대조</span><b class="y">●</b><b class="n">—</b></li><li><span>항만</span><b class="y">●</b><b class="n">—</b></li><li><span>장비 공급망</span><b class="y">●</b><b class="n">—</b></li><li><span>위협 내용 한국어 요약</span><b class="y">●</b><b class="n">—</b></li>
+            </ul>
+            <p class="fine">O사 기본 설치 기준입니다. O사도 메뉴 화면은 한국어를 지원합니다.</p>
           </div>
         </div>
       </div>

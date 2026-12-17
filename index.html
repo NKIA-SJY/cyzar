@@ -170,6 +170,23 @@ h3 { text-wrap: pretty; }
 .bub.us b { font-weight: 600; }
 .bub span { font-size: 12px; color: var(--muted); display: grid; gap: 2px; }
 .bub small { font-size: 11px; color: var(--subtle); }
+.vs-o { margin-top: 96px; }
+.o-cap { color: var(--fg); font-weight: 600; font-size: 14px; margin-bottom: 28px; }
+.pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-bottom: 1px solid var(--line-strong); padding-top: 8px; }
+.pair { display: grid; gap: 10px; justify-items: center; padding-bottom: 12px; }
+.pcols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: end; height: 220px; width: 100%; }
+.pcols .col { height: 100%; }
+.pcols .col i { height: max(calc(170px * var(--f)), 3px); }
+.pcols .col b { font-size: 14px; }
+.pcols .col.us b { font-size: clamp(14px, 3.6vw, 20px); }
+.ptitle { font-size: 13px; color: var(--muted); }
+.legend-o { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.legend-o .sw { width: 10px; height: 10px; background: rgba(255,255,255,.28); margin-left: 10px; }
+.legend-o .sw.us { background: var(--spectrum); margin-left: 0; }
+.vs-o .minor-rings { align-self: center; }
+.vs-o .minor-rings .ring { grid-template-columns: 96px minmax(0, 1fr); }
+@media (max-width: 559px) { .vs-o .minor-rings .ring { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; } .vs-o .rings { grid-template-columns: 1.4fr 1fr; } }
+.vals li { align-content: start; }
 .lang-ring { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: center; border-top: 1px solid var(--line-strong); padding-top: 24px; }
 .lang-ring .ring .on { stroke: url(#spec); stroke-width: 9; }
 .lang-ring .ring .off { stroke: var(--line); stroke-width: 9; }
@@ -348,7 +365,7 @@ h3 { text-wrap: pretty; }
 .more dt { font-weight: 600; }
 .more dd { color: var(--muted); }
 @media (min-width: 960px) {
-  .vals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .vals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
   .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; border: 0; }
   .more div { grid-template-columns: minmax(0, 1fr); gap: 6px; border-top: 1px solid var(--line); }
 }
@@ -474,9 +491,9 @@ h3 { text-wrap: pretty; }
         <p class="lede">사람이 하던 일을 순서대로 나눴습니다. 모으고, 읽기 좋게 고치고, 점수를 매기고, 우리 회사에 닿으면 알립니다.</p>
       </div>
       <ol class="steps">
-        <li><span class="bubble" style="--rot:20deg"><i></i><b class="num">01</b></span><div><h3>수집</h3><p>텔레그램과 Tor 다크웹 포럼, 레딧, 뉴스를 주기적으로 가져옵니다.</p><small>Scrapy · Playwright · Tor · Telethon</small></div></li>
+        <li><span class="bubble" style="--rot:20deg"><i></i><b class="num">01</b></span><div><h3>수집</h3><p>텔레그램과 Tor 다크웹 포럼, 랜섬웨어 리크 사이트, 레딧, 뉴스를 10분 주기로 가져옵니다.</p><small>Scrapy · Playwright · Tor · Telethon</small></div></li>
         <li><span class="bubble" style="--rot:110deg"><i></i><b class="num">02</b></span><div><h3>AI 정규화</h3><p>로컬 LLM이 위협 유형과 피해 기관을 뽑고, 해운 관련도를 매기고, 번역과 요약을 붙입니다.</p><small>n8n · Ollama</small></div></li>
-        <li><span class="bubble" style="--rot:200deg"><i></i><b class="num">03</b></span><div><h3>평가</h3><p>글마다 위험도와 9개 요소의 출처 신뢰도를 계산하고, 다크웹 주소는 A~D로 매깁니다.</p></div></li>
+        <li><span class="bubble" style="--rot:200deg"><i></i><b class="num">03</b></span><div><h3>평가</h3><p>1분 주기로 글마다 위험도와 9개 요소의 출처 신뢰도를 계산하고, 새로 찾은 주소는 A~D로 매깁니다.</p></div></li>
         <li><span class="bubble" style="--rot:290deg"><i></i><b class="num">04</b></span><div><h3>탐지와 알림</h3><p>등록한 회사명·도메인·선박 IMO가 새 글에 나오면 관제실에 알림이 뜹니다.</p></div></li>
       </ol>
     </div>
@@ -607,6 +624,30 @@ h3 { text-wrap: pretty; }
           <p class="fine">라틴 문자(영어 등)만 쓴 글 13,375건은 빼고 셌습니다. 한 글에 여러 문자가 섞이면 각각 셉니다. 팀 DB 2026.10.16–12.16.</p>
         </div>
       </div>
+
+      <div class="vs-o">
+        <p class="cap o-cap">오픈소스 CTI와 같은 조건 비교 · O사를 기본 설치해 직접 실행(2026.12.17)</p>
+        <div class="vs">
+          <div class="chart">
+            <p class="cap">설치 후 바로 쓸 수 있는 해운 위협 데이터</p>
+            <div class="pairs num" role="img" aria-label="CYZAR와 O사 비교. 수집한 위협 게시글 CYZAR 29,101건, O사 0건. 선박 IMO CYZAR 98,262개, O사 0개. 항만 CYZAR 17,090곳, O사 0곳.">
+              <div class="pair"><div class="pcols"><div class="col us" style="--f:1"><b>29,101</b><i></i></div><div class="col" style="--f:0"><b>0</b><i></i></div></div><span class="ptitle">위협 게시글</span></div>
+              <div class="pair"><div class="pcols"><div class="col us" style="--f:1"><b>98,262</b><i></i></div><div class="col" style="--f:0"><b>0</b><i></i></div></div><span class="ptitle">선박 IMO</span></div>
+              <div class="pair"><div class="pcols"><div class="col us" style="--f:1"><b>17,090</b><i></i></div><div class="col" style="--f:0"><b>0</b><i></i></div></div><span class="ptitle">항만</span></div>
+            </div>
+            <p class="legend-o"><i class="sw us"></i><span translate="no">CYZAR</span><i class="sw"></i>O사</p>
+            <p class="fine">O사 기본 설치 시 공격 기법 · 멀웨어 등 2,592개가 들어오지만, 다크웹 · 텔레그램 글과 선박 · 항만 개념은 없습니다.</p>
+          </div>
+          <div class="chart">
+            <p class="cap">해운 분석 요소 6가지 중 기본 제공</p>
+            <div class="rings" role="img" aria-label="해운 분석 요소 6가지 중 CYZAR 6가지, O사 1가지">
+              <figure class="ring us"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">6<small>/6</small></b><span><span translate="no">CYZAR</span></span></figcaption></figure>
+              <div class="minor-rings"><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>O사</span></figcaption></figure></div>
+            </div>
+            <p class="fine">유출 시장 원문 수집 · 해운 관련도 판정 · 선박 IMO 대조 · 항만 · 장비 공급망 · 위협 내용 한국어 요약. O사는 산업 분류의 해운(Maritime transport) 항목만 있습니다. O사도 메뉴 화면은 한국어를 지원합니다.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -614,14 +655,16 @@ h3 { text-wrap: pretty; }
   <section class="sec value" id="value" aria-labelledby="t-value">
     <div class="wrap">
       <div class="head">
-        <div><p class="eyebrow">08 · Value</p><h2 class="h2" id="t-value"><span translate="no">CYZAR</span>만 하는 네 가지</h2></div>
-        <p class="lede">회사 단위가 아니라 배와 장비 단위로 봅니다. 원문은 밖으로 보내지 않습니다.</p>
+        <div><p class="eyebrow">08 · Value</p><h2 class="h2" id="t-value">넓이가 아니라 해운에서의 깊이</h2></div>
+        <p class="lede">소스 수로 상용 CTI와 겨루지 않습니다. 해운사 보안팀이 바로 판단할 수 있도록, 선박과 장비 단위까지 근거를 붙여 내놓습니다.</p>
       </div>
       <ol class="vals">
-        <li><span class="n">01</span><h3>선박 단위로 감시합니다</h3><p>회사명과 도메인에 더해 선박 IMO까지 새 글과 맞춰 봅니다.</p></li>
-        <li><span class="n">02</span><h3>공급망으로 이어 봅니다</h3><p>위협이 닿은 장비 제조사에서 그 장비를 실은 선박까지 따라갑니다.</p></li>
-        <li><span class="n">03</span><h3>원문이 밖으로 나가지 않습니다</h3><p>번역과 요약을 로컬 LLM으로 처리합니다.</p></li>
-        <li><span class="n">04</span><h3>모든 글을 한국어로 읽습니다</h3><p>수집한 글의 99.7%에 한국어 번역과 요약이 붙어 있습니다.</p></li>
+        <li><span class="n">01</span><h3>공격자 쪽에서 직접 수집합니다</h3><p>유출 포럼 · 랜섬웨어 리크 사이트 · 텔레그램에서 원문과 댓글, 작성자 평판까지 모으고, 수집 당시 화면을 증거로 남깁니다.</p></li>
+        <li><span class="n">02</span><h3>사건에서 선박까지 근거로 잇습니다</h3><p>위협 케이스 C1~C20이 관측 · 공격그룹 전략 · 선박 관계 세 고리를 모두 확인할 때만 판정하고, 점수 대신 근거 문장을 냅니다.</p></li>
+        <li><span class="n">03</span><h3>해운 엔티티 사전으로 대조합니다</h3><p>선박명 102,787 · IMO 98,262 · 항만 17,090 · 조선소 1,156 · 장비 238개를 글 한 건당 2.3ms에 맞춰 봅니다.</p></li>
+        <li><span class="n">04</span><h3>점수의 근거를 공개합니다</h3><p>해운 관련도 · 위험도 · 신뢰도 세 축을 나누고, 가중치와 항목별 근거를 문서와 화면에 그대로 보여 줍니다.</p></li>
+        <li><span class="n">05</span><h3>원문이 밖으로 나가지 않습니다</h3><p>번역 · 요약은 로컬 LLM으로 처리하고, 사건 연결은 두 모델의 판정이 일치할 때만 반영합니다.</p></li>
+        <li><span class="n">06</span><h3>선내 설치 없이 시작합니다</h3><p>회사명 · 도메인 · IMO만 등록하면 알림을 받습니다. 선내 보안 장비와 함께 쓰는 바깥쪽 눈입니다.</p></li>
       </ol>
     </div>
   </section>
@@ -634,7 +677,7 @@ h3 { text-wrap: pretty; }
   <div class="wrap">
     <p class="wordmark" translate="no">CYZAR</p>
     <p class="slogan">바다를 노리는 위협,<br>다크웹에서 먼저 봅니다.</p>
-    <p class="note"><span>수치는 2026년 12월 16일 팀 DB 기준이고, 타사 CTI 기능 수는 각사 공개 자료(2026년 12월 확인)의 모듈·기능 수 기준입니다. 선박·조선소 정보는 위키데이터, CVE는 NVD, 장비 정보는 maritimeinfosec·Blue Initiative와 팀 조사를 바탕으로 했습니다. 게시글 상세·관제실 화면의 회사·도메인·IMO·글 내용은 예시 데이터이고, 다크웹 원본 글은 예시로 만든 화면입니다.</span><b><span translate="no">Team CYZAR</span><i class="logo" aria-hidden="true"></i></b></p>
+    <p class="note"><span>수치는 2026년 12월 16일 팀 DB 기준이고, 타사 CTI 기능 수는 각사 공개 자료(2026년 12월 확인)의 모듈·기능 수 기준이고, O사 비교는 오픈소스 CTI를 기본 설치해 직접 실행한 결과입니다. 선박·조선소 정보는 위키데이터, CVE는 NVD, 장비 정보는 maritimeinfosec·Blue Initiative와 팀 조사를 바탕으로 했습니다. 게시글 상세·관제실 화면의 회사·도메인·IMO·글 내용은 예시 데이터이고, 다크웹 원본 글은 예시로 만든 화면입니다.</span><b><span translate="no">Team CYZAR</span><i class="logo" aria-hidden="true"></i></b></p>
   </div>
 </footer>
 

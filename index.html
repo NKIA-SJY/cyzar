@@ -288,13 +288,16 @@ h3 { text-wrap: pretty; }
 .extras-h { font-size: clamp(34px, 8.4vw, 64px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.14; margin-bottom: 14px; }
 .extras-h .spec { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .extras-note { font-size: 13px; color: var(--subtle); margin-bottom: 48px; }
-.extras-grid { display: grid; gap: 40px; }
+.extras-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; border-top: 1px solid var(--line-strong); }
+.extras-grid li { display: grid; align-content: start; gap: 2px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.extras-grid b { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+.extras-grid span { font-size: 13px; color: var(--muted); line-height: 1.5; }
 .xg-k { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--subtle); margin-bottom: 8px; }
 .xg dl div { padding-block: 16px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
 .xg dt { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 .xg dd { font-size: 14px; color: var(--muted); }
-@media (min-width: 720px) { .extras-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; } }
-@media (min-width: 1100px) { .extras-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; } }
+@media (min-width: 720px) { .extras-grid { column-gap: 48px; } .extras-grid li { grid-template-columns: 180px minmax(0, 1fr); align-items: baseline; gap: 16px; } }
+
 .ctrl .points { margin-top: 48px; }
 .points { border-top: 1px solid var(--line-strong); }
 .points li { padding-block: 18px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
@@ -546,28 +549,20 @@ h3 { text-wrap: pretty; }
       <div class="extras">
         <h3 class="extras-h">그 외 <span class="spec num">12</span>개 기능</h3>
         <p class="extras-note">핵심 기능 6개를 더하면 모두 18개. 타사 CTI가 공개한 모듈·기능 수 평균 9.3개의 약 1.9배입니다.</p>
-        <div class="extras-grid">
-          <section class="xg" aria-label="수집 · 추적"><p class="xg-k">수집 · 추적</p><dl>
-            <div><dt>다크웹 주소 추적</dt><dd>주소를 옮겨 다니는 포럼이 서로를 안내하는 고리와 이동 이력을 검사합니다.</dd></div>
-            <div><dt>주소 관리 · 노드맵</dt><dd>텔레그램 · 레딧 · 다크웹 수집 주소를 한곳에서 관리하고, 글이 가리키는 새 주소를 찾아 냅니다.</dd></div>
-            <div><dt>뉴스 모니터링</dt><dd>해운 보안 뉴스를 모아 관련 수집 글과 이어 봅니다.</dd></div>
-          </dl></section>
-          <section class="xg" aria-label="분석"><p class="xg-k">분석</p><dl>
-            <div><dt>사건 후보</dt><dd>원문 2건 이상에서 피해 대상과 공격 단서가 함께 맞는 글을 하나의 사건 후보로 묶습니다.</dd></div>
-            <div><dt>선박 위협 케이스</dt><dd>선박에 닿는 위협을 케이스 규칙으로 판정하고 등급을 매깁니다.</dd></div>
-            <div><dt>지정학 위협 분석</dt><dd>지구본 위에 선박의 기항지 · 항로와 핵티비스트가 노린 지역을 함께 그립니다.</dd></div>
-          </dl></section>
-          <section class="xg" aria-label="참고 정보"><p class="xg-k">참고 정보</p><dl>
-            <div><dt>공격그룹 프로필</dt><dd>MITRE ATT&amp;CK 등 공개 자료를 합쳐 그룹의 성향(금전 · 첩보 · 파괴 · 핵티비스트)을 보여 줍니다.</dd></div>
-            <div><dt>핵티비스트</dt><dd>그룹별 진영 · 타겟 지역과 우리 수집 글 속 언급을 모읍니다.</dd></div>
-            <div><dt>해양 장비 · CVE</dt><dd>장비 모델별 지원 상태와 해양 장비 CVE를 한국어로 정리합니다.</dd></div>
-          </dl></section>
-          <section class="xg" aria-label="데이터 · 팀"><p class="xg-k">데이터 · 팀</p><dl>
-            <div><dt>선박 목록 · 조선소 지도</dt><dd>IMO로 찾는 선박 98,262척과 조선소 1,181곳을 지도로 봅니다.</dd></div>
-            <div><dt>해양 보안 사전</dt><dd>여러 언어의 해운 보안 용어를 표준 개념으로 묶습니다.</dd></div>
-            <div><dt>그룹 · 선박 관리</dt><dd>팀원이 함께 선박을 등록하고 위협 처리 상태와 코멘트를 공유합니다.</dd></div>
-          </dl></section>
-        </div>
+        <ul class="extras-grid">
+          <li><b>다크웹 주소 추적</b><span>옮겨 다니는 포럼 주소 이력 검사</span></li>
+          <li><b>주소 관리 · 노드맵</b><span>글 속 새 수집 주소 자동 발견</span></li>
+          <li><b>뉴스 모니터링</b><span>해운 보안 뉴스와 수집 글 연결</span></li>
+          <li><b>사건 후보</b><span>흩어진 글을 공격 사건으로 묶음</span></li>
+          <li><b>선박 위협 케이스</b><span>선박에 닿는 위협을 규칙으로 판정</span></li>
+          <li><b>지정학 위협 분석</b><span>항로와 핵티비스트 표적 지역 표시</span></li>
+          <li><b>공격그룹 프로필</b><span>공개 자료로 그룹 성향 분류</span></li>
+          <li><b>핵티비스트</b><span>진영 · 표적 지역 · 언급 글 모음</span></li>
+          <li><b>해양 장비 · CVE</b><span>장비 지원 상태 · CVE 한국어 정리</span></li>
+          <li><b>선박 · 조선소 지도</b><span>선박 98,262척 · 조선소 1,181곳</span></li>
+          <li><b>해양 보안 사전</b><span>다국어 해운 용어를 표준 개념으로</span></li>
+          <li><b>그룹 · 선박 관리</b><span>팀이 선박 등록 · 처리 상태 공유</span></li>
+        </ul>
       </div>
     </div>
   </section>

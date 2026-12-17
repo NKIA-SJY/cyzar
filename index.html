@@ -170,6 +170,16 @@ h3 { text-wrap: pretty; }
 .bub.us b { font-weight: 600; }
 .bub span { font-size: 12px; color: var(--muted); display: grid; gap: 2px; }
 .bub small { font-size: 11px; color: var(--subtle); }
+.lang-ring { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: center; border-top: 1px solid var(--line-strong); padding-top: 24px; }
+.lang-ring .ring .on { stroke: url(#spec); stroke-width: 9; }
+.lang-ring .ring .off { stroke: var(--line); stroke-width: 9; }
+.lang-sum { font-size: 16px; color: var(--muted); line-height: 1.7; }
+.lang-sum strong { color: var(--fg); font-weight: 600; }
+.cols.lang { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.cols.lang .col b { font-size: 15px; }
+.cols.lang .col.us b { font-size: 22px; }
+.cols.lang .col span { font-size: 12px; white-space: nowrap; }
+@media (max-width: 559px) { .lang-ring { grid-template-columns: minmax(0, 1fr); } .lang-ring .ring { max-width: 240px; } .cols.lang { gap: 6px; } .cols.lang .col b { font-size: 12px; } .cols.lang .col.us b { font-size: 16px; } .cols.lang .col span { font-size: 10px; } }
 .funnel { display: grid; gap: 14px; margin-bottom: 24px; }
 .funnel .step { display: grid; gap: 8px; }
 .funnel .step i { grid-area: 1 / 1; display: block; height: 64px; width: var(--w); background: rgba(255,255,255,.16); }
@@ -250,7 +260,9 @@ h3 { text-wrap: pretty; }
 
 /* ---------- 05 control room: the product's own alert, as live HTML ---------- */
 .extras { margin-top: 120px; border-top: 1px solid var(--line-strong); padding-top: 56px; }
-.extras-h { font-size: clamp(34px, 8.4vw, 64px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.14; margin-bottom: 48px; }
+.extras-h { font-size: clamp(34px, 8.4vw, 64px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.14; margin-bottom: 14px; }
+.extras-h .spec { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.extras-note { font-size: 13px; color: var(--subtle); margin-bottom: 48px; }
 .extras-grid { display: grid; gap: 40px; }
 .xg-k { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--subtle); margin-bottom: 8px; }
 .xg dl div { padding-block: 16px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
@@ -507,7 +519,8 @@ h3 { text-wrap: pretty; }
         <li><b>선박 IMO</b><span>우리 배의 IMO 번호가 나온 글을 찾습니다.</span></li>
       </ul>
       <div class="extras">
-        <h3 class="extras-h">그 외 다양한 기능</h3>
+        <h3 class="extras-h">그 외 <span class="spec num">12</span>개 기능</h3>
+        <p class="extras-note">핵심 기능 6개를 더하면 모두 18개. 타사 CTI가 공개한 모듈·기능 수 평균 9.3개의 약 1.9배입니다.</p>
         <div class="extras-grid">
           <section class="xg" aria-label="수집 · 추적"><p class="xg-k">수집 · 추적</p><dl>
             <div><dt>다크웹 주소 추적</dt><dd>주소를 옮겨 다니는 포럼이 서로를 안내하는 고리와 이동 이력을 검사합니다.</dd></div>
@@ -563,7 +576,7 @@ h3 { text-wrap: pretty; }
     <div class="wrap">
       <div class="head">
         <div><p class="eyebrow">07 · Comparison</p><h2 class="h2" id="t-compare">2만 9천 건을 읽지 않아도 됩니다</h2></div>
-        <p class="lede">AI가 해운과 관계없는 글을 걸러 내고 위험도를 매겨, 보안팀은 먼저 볼 82건부터 읽습니다. 아래는 글로벌 CTI 세 곳의 공개 자료와의 비교입니다.</p>
+        <p class="lede">AI가 해운과 관계없는 글을 걸러 내고 위험도를 매겨, 보안팀은 먼저 볼 82건부터 읽습니다. 외국어 원문은 한국어로 옮기고, 공급망으로 파급 범위를 셉니다.</p>
       </div>
       <div class="funnel num" role="img" aria-label="수집한 글 29,101건 중 해운 관련 A·B 등급 867건, 사람이 먼저 볼 High 이상 82건. 읽을 양이 355분의 1로 줄어듭니다.">
         <div class="step" style="--w:100%"><i></i><b>29,101</b><span>두 달 동안 수집한 글</span></div>
@@ -582,21 +595,16 @@ h3 { text-wrap: pretty; }
       </div>
       <div class="vs">
         <div class="chart">
-          <p class="cap">같은 기간으로 맞춘 소스 확보 속도 · 1개월당 수집 소스 수</p>
-          <div class="cols num" role="img" aria-label="1개월당 확보한 수집 소스: CYZAR 2,154개, C사 약 156개, S사 약 56개">
-            <div class="col us" style="--f:1"><b>2,154</b><i></i><span translate="no">CYZAR</span></div>
-            <div class="col" style="--f:.0724"><b>≈156</b><i></i><span>C사</span></div>
-            <div class="col" style="--f:.026"><b>≈56</b><i></i><span>S사</span></div>
+          <p class="cap">언어 장벽 · 두 달 동안 수집한 글 중 외국어 원문</p>
+          <div class="lang-ring num" role="img" aria-label="수집한 글 29,101건 중 외국어 원문 29,052건(99.8%). 수집한 글의 99.7%(29,022건)에 한국어 번역·요약">
+            <figure class="ring us"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="off" r="42" cx="50" cy="50"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="263.45 263.89"/></svg><figcaption><b>99.8<small>%</small></b><span>외국어 원문</span></figcaption></figure>
+            <p class="lang-sum">두 달 동안 모은 29,101건 중 <strong>29,052건</strong>이 외국어 원문입니다. 그래도 수집한 글의 <strong>99.7%(29,022건)</strong>에 한국어 번역·요약이 붙어 있습니다.</p>
           </div>
-          <p class="fine">공개된 누적 소스 수 ÷ 서비스 운영 개월 수. CYZAR는 두 달 동안 4,308개(텔레그램 채널 포함)</p>
         </div>
         <div class="chart">
-          <p class="cap">해운 특화 기능 · 6개 중 공개 자료로 확인된 수</p>
-          <div class="rings" role="img" aria-label="해운 특화 기능 6개 중 확인된 수: CYZAR 6개, C사 1개, S사 1개, R사 1개">
-            <figure class="ring us"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">6<small>/6</small></b><span><span translate="no">CYZAR</span></span></figcaption></figure>
-            <div class="minor-rings"><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>C사</span></figcaption></figure><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>S사</span></figcaption></figure><figure class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="on" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="0.00"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-43.98"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-87.96"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-131.95"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-175.93"/><circle class="off" r="42" cx="50" cy="50" stroke-dasharray="39.98 223.91" stroke-dashoffset="-219.91"/></svg><figcaption><b class="num">1<small>/6</small></b><span>R사</span></figcaption></figure></div>
-          </div>
-          <p class="fine">선박 IMO 단위 감시 · 해운 관련도 등급 · 해양 장비 공급망 연결 · 해양 장비 CVE 한국어 정리 · 한국어 번역·요약 · 해운 위협 보고서. 경쟁사는 해운 위협 보고서만 확인됨</p>
+          <p class="cap">라틴 문자 밖 7개 문자권 · 그 문자가 들어간 글 수</p>
+          <div class="cols lang num" role="img" aria-label="라틴 문자 외 문자권별 글 수: 키릴 2,156, 아랍 639, 한자 507, 일본 가나 36, 데바나가리 36, 히브리 27, 타이 18"><div class="col us" style="--f:1.0000"><b>2,156</b><i></i><span>키릴</span></div><div class="col" style="--f:0.2964"><b>639</b><i></i><span>아랍</span></div><div class="col" style="--f:0.2352"><b>507</b><i></i><span>한자</span></div><div class="col" style="--f:0.0167"><b>36</b><i></i><span>일본 가나</span></div><div class="col" style="--f:0.0167"><b>36</b><i></i><span>데바나가리</span></div><div class="col" style="--f:0.0125"><b>27</b><i></i><span>히브리</span></div><div class="col" style="--f:0.0083"><b>18</b><i></i><span>타이</span></div></div>
+          <p class="fine">라틴 문자(영어 등)만 쓴 글 13,375건은 빼고 셌습니다. 한 글에 여러 문자가 섞이면 각각 셉니다. 팀 DB 2026.10.16–12.16.</p>
         </div>
       </div>
     </div>
@@ -626,7 +634,7 @@ h3 { text-wrap: pretty; }
   <div class="wrap">
     <p class="wordmark" translate="no">CYZAR</p>
     <p class="slogan">바다를 노리는 위협,<br>다크웹에서 먼저 봅니다.</p>
-    <p class="note"><span>수치는 2026년 12월 16일 팀 DB 기준이고, 경쟁 CTI 비교는 각사 공개 자료(2026년 12월 확인) 기준이며, 소스 확보 속도는 공개 누적 수를 운영 기간으로 나눈 추정치입니다. 선박·조선소 정보는 위키데이터, CVE는 NVD, 장비 정보는 maritimeinfosec·Blue Initiative와 팀 조사를 바탕으로 했습니다. 게시글 상세·관제실 화면의 회사·도메인·IMO·글 내용은 예시 데이터이고, 다크웹 원본 글은 예시로 만든 화면입니다.</span><b><span translate="no">Team CYZAR</span><i class="logo" aria-hidden="true"></i></b></p>
+    <p class="note"><span>수치는 2026년 12월 16일 팀 DB 기준이고, 타사 CTI 기능 수는 각사 공개 자료(2026년 12월 확인)의 모듈·기능 수 기준입니다. 선박·조선소 정보는 위키데이터, CVE는 NVD, 장비 정보는 maritimeinfosec·Blue Initiative와 팀 조사를 바탕으로 했습니다. 게시글 상세·관제실 화면의 회사·도메인·IMO·글 내용은 예시 데이터이고, 다크웹 원본 글은 예시로 만든 화면입니다.</span><b><span translate="no">Team CYZAR</span><i class="logo" aria-hidden="true"></i></b></p>
   </div>
 </footer>
 

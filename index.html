@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#000000">
 <!-- the page paints its own black and white screens. Without this, Samsung Internet's dark mode and Chrome's auto dark theme
      invert the white pages: black screen, white step numbers inside the bubbles on some Galaxy phones (PM 2026-12-18) -->
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -44,7 +44,8 @@
 @media (max-width: 720px) { :root { --padt: 96px; --padb: 72px; } }
 /* the page already has its dark and light screens: this query is what Samsung Internet looks for before deciding
    a site "has no dark theme" and inverting it itself */
-@media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; } html, body { background: #000; color: #f2f0eb; } .sec.light { background: #f7f7f4; color: #08090b; } }
+@media (prefers-color-scheme: light) { html, body { background: #000; color: #f2f0eb; } }
 @media (max-width: 360px) { :root { --gut: 20px; } }
 
 * { box-sizing: border-box; }

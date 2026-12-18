@@ -92,11 +92,17 @@ components:
     what: "앱의 자라 마크(frontend/src/assets/logo-mark.png)를 마스크로, 옆 글자 크기(1.3em)와 글자색으로. 표지 머리줄 앞, 뒤표지 Team CYZAR 뒤"
   button:
     what: "필요할 때만. 흰 사각(0 radius) + 검정 글자, 높이 48px"
+  only-mark:
+    what: "'그 외 12개 기능'에서 CYZAR에만 있는 6개(다크웹 주소 추적 · 선박 위협 케이스 · 지정학 위협 분석 · 해양 장비·CVE · 선박·조선소 지도 · 해양 보안 사전): 이름 앞 8px 스펙트럼 네모, 이름 700, 줄 위 1px 스펙트럼 선. 아래에 같은 네모로 범례 한 줄 (PM 2026-12-18)"
 
 motion:
   ease: "cubic-bezier(0.22, 1, 0.36, 1)"
   enter: "섹션이 화면에 들어올 때 12px 떠오르며 나타남(0.8s), 한 번만. prefers-reduced-motion이면 없음"
   backgrounds: "정지. 물방울도 움직이지 않는다"
+
+forced-dark:
+  rule: "<meta name=color-scheme content=dark> + @media (prefers-color-scheme: dark) 선언을 유지한다. 없으면 삼성 인터넷 다크 모드·크롬 자동 다크가 흰 페이지를 뒤집어 검은 화면에 흰 숫자 물방울이 나온다(갤럭시, 2026-12-18)"
+  numbers: "02 수집 결과는 두 달 치(10/16~12/16)를 한 달 평균으로 환산해 보여 준다. 뒤표지 주석에 밝힌다"
 
 accessibility:
   - "본문 대비 4.5:1 이상 (ink-subtle은 13px 이상 보조 정보에만)"
